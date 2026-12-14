@@ -5,7 +5,7 @@ description = "Local MCP server for Modulate's Velma voice AI batch API: deepfak
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Modulate AI" }]
-keywords = ["mcp", "modulate", "velma", "voice", "deepfake", "speech-to-text", "redaction", "emotion", "language-detection", "audio"]
+keywords = ["mcp", "mcp-server", "model-context-protocol", "modulate", "velma", "voice", "deepfake", "deepfake-detection", "ai-music-detection", "speech-to-text", "transcription", "redaction", "pii-redaction", "emotion", "language-detection", "audio"]
 classifiers = [
   "License :: OSI Approved :: MIT License",
   "Programming Language :: Python :: 3",
@@ -14,6 +14,12 @@ classifiers = [
 ]
 requires-python = ">=3.10"
 dependencies = ["httpx>=0.27", "mcp>=1.12,<2", "python-multipart>=0.0.20"]
+
+[project.urls]
+Homepage = "https://github.com/modulate-ai/velma-mcp"
+Repository = "https://github.com/modulate-ai/velma-mcp"
+Documentation = "https://docs.modulate.ai"
+Issues = "https://github.com/modulate-ai/velma-mcp/issues"
 
 [project.scripts]
 velma-mcp = "velma_mcp.server:main"

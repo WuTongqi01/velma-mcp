@@ -6,11 +6,15 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org)
 [![MCP](https://img.shields.io/badge/MCP-stdio-black.svg)](https://modelcontextprotocol.io)
 
+Transcribe audio files, check a recording for a deepfake voice or AI-generated music, and redact personal data, from your AI assistant.
+
 A local [Model Context Protocol](https://modelcontextprotocol.io) server for [Modulate's Velma](https://docs.modulate.ai?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3.2) voice AI. It lets MCP clients such as Claude Desktop, Claude Code, Cursor and Windsurf check a recording for deepfake voices or AI music, redact personal data, transcribe, detect emotion, accent, language and sound events, and analyse a conversation. Twelve tools cover the Velma batch API.
 
 Prefer plain instructions over a running server? See the companion [Velma Skills](https://github.com/modulate-ai/velma-skills) repo.
 
 Velma is a trademark of Modulate.
+
+<!-- mcp-name: io.github.modulate-ai/velma-mcp -->
 
 ## Quickstart
 
@@ -77,6 +81,32 @@ The client starts the server and calls its tools over stdio. Each tool resolves 
 
 Each call uploads the file to Modulate's API and uses credits.
 
+## Common questions
+
+### How do I transcribe audio files from my AI assistant?
+
+Add the server to your MCP client ([Quickstart](#quickstart)), put the files inside `VELMA_MCP_BASE_PATH`, and ask, for example, "Transcribe `meeting.mp3` with speakers and emotion." The `transcribe_audio` tool returns the text and the utterances.
+
+### Can my assistant check whether a voice recording is a deepfake?
+
+Yes. Ask "Is `call.wav` a synthetic voice?" The `detect_synthetic_voice` tool returns the share of speech marked synthetic, frame counts and mean confidences. The result is a probability signal, not proof.
+
+### Can it redact personal data from a call recording?
+
+Yes. `redact_audio` returns the redacted transcript, the silenced ranges and the redacted MP3. See [Output modes](#output-modes-redaction-only) for how the audio comes back.
+
+### Can it tell whether a song is AI-generated?
+
+Yes. `detect_ai_music` returns a verdict (`ai-vocal-music`, `ai-instrumental` or `not-ai-music`) with vocal and instrumental AI percentages.
+
+### Does the audio leave my machine?
+
+Yes. Every tool uploads the file to Modulate's API. See [Security](#security) before sending audio you may not share.
+
+### What does it cost?
+
+Each tool call is one API call, billed per hour of audio. Velma lists batch prices such as $0.25 per hour for Deepfake and Synthetic Voice Detection (minimum $0.05 per call), $0.03 for multilingual transcription, $0.05 for PII/PHI redaction and $0.07 for AI music detection ([pricing](https://www.modulate.ai/api-pricing?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3.2), checked 2026-12-14).
+
 ## Tools
 
 | Tool | What it does | API reference |
@@ -93,6 +123,8 @@ Each call uploads the file to Modulate's API and uses credits.
 | `classify_music_speech(file_path)` | Music or speech, with percentages and frame-level probabilities. Not an AI-music check. | [Music Detection](https://docs.modulate.ai/api-reference/music-detection/batch?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3.2) |
 | `transcribe_english_fast(file_path, speaker_diarization?, time_stamps?, medical_domain?)` | Fast English transcript with optional word timings, speaker turns and medical term correction. | [English Fast Transcription](https://docs.modulate.ai/api-reference/stt/batch-english-vfast?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3.2) |
 | `transcribe_multilingual_fast(file_path, language?)` | Fast multilingual transcript and the language it is in. No diarization or word timings. | [Multilingual Fast Transcription](https://docs.modulate.ai/api-reference/stt/batch-multilingual-vfast?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3.2) |
+
+`transcribe_english_fast` and `transcribe_multilingual_fast` call Velma's English Fast and Multilingual Fast endpoints, which are deprecated and return `410 Gone` after May 24, 2027 ([migration guide](https://docs.modulate.ai/guides/migrate-from-fast-stt?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3.2)). Use `transcribe_audio` for new work.
 
 Detection results are probability signals, not proof. Spot-check redacted output before sharing it. `medical_domain` corrects misheard clinical terms in English audio and adds some latency. The docs give no accuracy figure, so test it on your own audio.
 
@@ -182,6 +214,8 @@ Most tests use mocked responses. Some data in `tests/data/` is derived from the 
 - [Velma docs](https://docs.modulate.ai?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3.2), [Which API should I use?](https://docs.modulate.ai/guides/which-api?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3.2), [pricing](https://www.modulate.ai/api-pricing?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3.2)
 - [Get an API key](https://platform.modulate.ai/signup-request?utm_source=github&utm_medium=repo&utm_campaign=infrasity_m2_repo3.2)
 - [Model Context Protocol](https://modelcontextprotocol.io)
+- Listed on [glama.ai](https://glama.ai/mcp/servers/modulate-ai/velma-mcp) and [mcpservers.org](https://mcpservers.org/servers/modulate-ai/velma-mcp). [`server.json`](./server.json) describes the server for the [MCP Registry](https://registry.modelcontextprotocol.io).
+- Related Modulate repos: [velma-skills](https://github.com/modulate-ai/velma-skills) (the same API as Agent Skills, curl only) · [velma-browser-streaming-example](https://github.com/modulate-ai/velma-browser-streaming-example) (streaming) · [deepfake-detection-starter](https://github.com/modulate-ai/deepfake-detection-starter)
 
 ## Licence
 
