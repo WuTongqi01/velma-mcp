@@ -1,0 +1,41 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.modulate-ai/velma-mcp",
+  "title": "Velma",
+  "description": "Deepfake voice and AI music detection, PII redaction and transcription with Modulate's Velma API",
+  "repository": {
+    "url": "https://github.com/modulate-ai/velma-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://docs.modulate.ai",
+  "version": "0.2.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "velma-mcp",
+      "version": "0.2.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "VELMA_API_KEY",
+          "description": "Your Modulate Velma API key",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "VELMA_MCP_BASE_PATH",
+          "description": "Folder the tools may read audio files from (default ~/Desktop)",
+          "isRequired": false
+        },
+        {
+          "name": "VELMA_MCP_OUTPUT_MODE",
+          "description": "files, resources or both. Only affects redacted audio (default files)",
+          "isRequired": false
+        }
+      ]
+    }
+  ]
+}
